@@ -32,6 +32,43 @@ The result is also printed to the terminal.
 - Light sensor or sensor module that provides a digital output
 - Jumper wires and a suitable power supply
 
+### Raspberry Pi and breadboard wiring
+
+The following diagram represents the arrangement shown in the photo:
+Raspberry Pi GPIO header, breadboard, SH1106 OLED, and a digital light-sensor
+module. The Raspberry Pi's **physical pin numbers** are shown rather than only
+the BCM names used in software.
+
+![Raspberry Pi breadboard wiring diagram](docs/wiring-diagram.svg)
+
+| Raspberry Pi pin | Breadboard connection | Component pin |
+| --- | --- | --- |
+| Physical pin 1 - 3.3 V | Red 3.3 V rail | OLED VCC |
+| Physical pin 6 - GND | Blue ground rail | OLED GND |
+| Physical pin 3 - GPIO 2 / SDA | Breadboard row or jumper | OLED SDA |
+| Physical pin 5 - GPIO 3 / SCL | Breadboard row or jumper | OLED SCL |
+| Physical pin 7 - GPIO 4 | Breadboard row or jumper | Light sensor digital output |
+
+The light sensor module's VCC and GND pins should also connect to the 3.3 V
+and ground rails. The display and sensor module should share a common ground.
+The code's `GPIO 4` is BCM GPIO 4, which is physical pin 7 on a standard
+40-pin Raspberry Pi header.
+
+The diagram assumes a sensor module with a digital output and a 3.3 V-compatible
+logic level. If the sensor has no digital output, or if it has a module-specific
+output circuit, consult that module's datasheet and adapt the output interface.
+Do not connect a 5 V output directly to a Raspberry Pi GPIO.
+
+Before wiring, disconnect Raspberry Pi power. Then:
+
+1. Connect physical pin 1 (3.3 V) to the breadboard's red power rail.
+2. Connect physical pin 6 (GND) to the breadboard's blue ground rail.
+3. Connect the OLED VCC and GND pins to the corresponding rails.
+4. Connect OLED SDA to physical pin 3 and OLED SCL to physical pin 5.
+5. Connect the light sensor VCC and GND pins to the 3.3 V and ground rails.
+6. Connect the sensor's digital output to physical pin 7 (BCM GPIO 4).
+7. Recheck every connection before applying power.
+
 ### Required input behavior
 
 The sensor interface must be wired so that:

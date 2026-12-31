@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+  <rect width="1000" height="720" fill="#ffffff"/>
+  <text x="500" y="42" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#202020">
+    Raspberry Pi Breadboard Wiring - Shutter Speed Tester
+  </text>
+  <text x="500" y="68" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#555555">
+    Simplified diagram based on the supplied photograph; verify the exact module pinouts before wiring
+  </text>
+
+  <!-- Raspberry Pi -->
+  <rect x="40" y="105" width="250" height="250" rx="14" fill="#2d7d32" stroke="#174a19" stroke-width="3"/>
+  <text x="165" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">
+    Raspberry Pi
+  </text>
+  <text x="165" y="170" font-family="Arial, sans-serif" font-size="13" text-anchor="middle" fill="#ffffff">
+    40-pin GPIO header
+  </text>
+  <rect x="82" y="190" width="166" height="120" fill="#d8d8d8" stroke="#777777" stroke-width="2"/>
+  <text x="165" y="208" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#222222">Physical pin</text>
+
+  <g font-family="Arial, sans-serif" font-size="12" fill="#202020">
+    <circle cx="105" cy="228" r="7" fill="#f7c948"/><text x="120" y="232">1  3.3 V</text>
+    <circle cx="105" cy="250" r="7" fill="#f7c948"/><text x="120" y="254">3  GPIO2 / SDA</text>
+    <circle cx="105" cy="272" r="7" fill="#f7c948"/><text x="120" y="276">5  GPIO3 / SCL</text>
+    <circle cx="105" cy="294" r="7" fill="#f7c948"/><text x="120" y="298">6  GND</text>
+  </g>
+  <circle cx="225" cy="228" r="7" fill="#f7c948"/><text x="165" y="326" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#202020">7  GPIO4 / sensor input</text>
+
+  <!-- Breadboard -->
+  <rect x="330" y="105" width="630" height="270" rx="10" fill="#f5f3e8" stroke="#aaa58a" stroke-width="3"/>
+  <rect x="355" y="130" width="580" height="28" rx="4" fill="#fbd5d5" stroke="#e09a9a"/>
+  <rect x="355" y="165" width="580" height="28" rx="4" fill="#d5e4fb" stroke="#91afd9"/>
+  <text x="375" y="149" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#b21f1f">+ 3.3 V rail</text>
+  <text x="375" y="184" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#245a9e">- GND rail</text>
+
+  <g stroke="#c8c3ad" stroke-width="1">
+    <line x1="355" y1="220" x2="935" y2="220"/>
+    <line x1="355" y1="250" x2="935" y2="250"/>
+    <line x1="355" y1="280" x2="935" y2="280"/>
+    <line x1="355" y1="310" x2="935" y2="310"/>
+    <line x1="355" y1="340" x2="935" y2="340"/>
+  </g>
+  <g fill="#bcb69f">
+    <circle cx="390" cy="220" r="3"/><circle cx="420" cy="220" r="3"/><circle cx="450" cy="220" r="3"/>
+    <circle cx="390" cy="250" r="3"/><circle cx="420" cy="250" r="3"/><circle cx="450" cy="250" r="3"/>
+    <circle cx="390" cy="280" r="3"/><circle cx="420" cy="280" r="3"/><circle cx="450" cy="280" r="3"/>
+  </g>
+
+  <!-- OLED -->
+  <rect x="560" y="205" width="155" height="125" rx="7" fill="#17202a" stroke="#08090b" stroke-width="3"/>
+  <rect x="575" y="220" width="125" height="65" rx="3" fill="#263443"/>
+  <text x="637" y="247" font-family="Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">SH1106 OLED</text>
+  <text x="637" y="266" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#ffffff">128 x 64, I2C</text>
+  <g font-family="Arial, sans-serif" font-size="11" fill="#ffffff">
+    <text x="573" y="312">VCC</text><text x="610" y="312">GND</text><text x="648" y="312">SCL</text><text x="685" y="312">SDA</text>
+  </g>
+
+  <!-- Sensor -->
+  <rect x="785" y="205" width="145" height="125" rx="7" fill="#e0e7ef" stroke="#66747f" stroke-width="3"/>
+  <text x="857" y="239" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#202020">Light sensor</text>
+  <text x="857" y="259" font-family="Arial, sans-serif" font-size="11" text-anchor="middle" fill="#444444">digital output module</text>
+  <g font-family="Arial, sans-serif" font-size="11" fill="#202020">
+    <text x="805" y="300">VCC</text><text x="845" y="300">GND</text><text x="887" y="300">DO</text>
+  </g>
+
+  <!-- Wiring -->
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M 105 228 L 105 110 L 355 110 L 355 144" stroke="#ef3030"/>
+    <path d="M 105 294 L 105 95 L 355 95 L 355 179" stroke="#3266b5"/>
+    <path d="M 120 250 L 285 250 L 285 390 L 680 390 L 680 312" stroke="#f2bd30"/>
+    <path d="M 120 272 L 300 272 L 300 410 L 660 410 L 660 312" stroke="#ffffff" stroke-opacity="0"/>
+    <path d="M 120 272 L 300 272 L 300 410 L 660 410 L 660 312" stroke="#30a3a3"/>
+    <path d="M 225 228 L 225 450 L 900 450 L 900 300" stroke="#a85bce"/>
+    <path d="M 355 144 L 510 144 L 510 312 L 573 312" stroke="#ef3030"/>
+    <path d="M 355 179 L 495 179 L 495 330 L 610 330 L 610 312" stroke="#3266b5"/>
+    <path d="M 355 144 L 770 144 L 770 312 L 805 312" stroke="#ef3030"/>
+    <path d="M 355 179 L 760 179 L 760 330 L 845 330 L 845 300" stroke="#3266b5"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="Arial, sans-serif" font-size="13" fill="#202020">
+    <text x="40" y="405" font-weight="700">Connections</text>
+    <text x="40" y="430">OLED VCC - 3.3 V rail (Pi pin 1)</text>
+    <text x="40" y="452">OLED GND - GND rail (Pi pin 6)</text>
+    <text x="40" y="474">OLED SDA - Pi pin 3 (GPIO2)</text>
+    <text x="40" y="496">OLED SCL - Pi pin 5 (GPIO3)</text>
+    <text x="40" y="518">Sensor DO - Pi pin 7 (GPIO4)</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#333333">
+    <text x="40" y="575" font-weight="700">Important</text>
+    <text x="40" y="600">The code uses BCM GPIO 4, which is physical pin 7.</text>
+    <text x="40" y="623">Use only 3.3 V-compatible sensor logic. OLED pin order varies by module.</text>
+    <text x="40" y="646">Power off the Pi and confirm VCC/GND/SDA/SCL/DO before applying power.</text>
+  </g>
+</svg>
