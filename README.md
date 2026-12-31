@@ -39,11 +39,7 @@ Raspberry Pi GPIO header, breadboard, SH1106 OLED, and a digital light-sensor
 module. The Raspberry Pi's **physical pin numbers** are shown rather than only
 the BCM names used in software.
 
-Source photo:
-
-![Supplied Raspberry Pi breadboard setup](docs/PXL_20261230_235726797.jpg)
-
-Simplified wiring diagram:
+Wiring diagram:
 
 ![Raspberry Pi breadboard wiring diagram](docs/wiring-diagram.svg)
 
