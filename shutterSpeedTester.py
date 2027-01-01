@@ -1,3 +1,5 @@
+"""Measure shutter duration from a light sensor and show it on an OLED."""
+
 import time
 
 import RPi.GPIO as GPIO
@@ -18,6 +20,7 @@ PAUSE_TIME_SECS = 4
 
 
 def measure() -> float:
+    """Wait for a light pulse and return its duration in seconds."""
     print("Ready and waiting to capture some light.")
 
     while GPIO.input(4) == NO_LIGHT:
@@ -34,6 +37,7 @@ def measure() -> float:
 
 
 def display_duration(duration: float) -> None:
+    """Print a duration and keep it visible on the OLED."""
     speed = f"{duration:.3f}"
     print(speed)
     display_result("Done", speed)
@@ -41,6 +45,7 @@ def display_duration(duration: float) -> None:
 
 
 def display_result(status: str, result: str) -> None:
+    """Render the tester title, measured speed, and current status."""
     with display_canvas as draw:
         draw.rectangle(device.bounding_box, outline="white", fill="black")
         draw.text((3, 2), "Shutter Speed Tester", fill="white")
@@ -54,12 +59,14 @@ def display_result(status: str, result: str) -> None:
 
 
 def run() -> None:
+    """Run the ready, measure, and display cycle continuously."""
     while True:
         display_result("Ready", "")
         display_duration(measure())
 
 
 def main() -> None:
+    """Start the tester and clean up GPIO pins when it exits."""
     try:
         run()
     except KeyboardInterrupt:
