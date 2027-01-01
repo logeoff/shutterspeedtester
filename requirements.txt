@@ -1,2 +1,2 @@
-RPi.GPIO
-luma.oled
+RPi.GPIO~=0.7.1
+luma.oled~=3.16.0
